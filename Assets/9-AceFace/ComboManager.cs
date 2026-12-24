@@ -71,21 +71,21 @@ namespace AceFace
                 }
             }
             CheckCombo();
-            if (Input.GetKeyDown(KeyCode.Period))
-            {
-               debug = !debug; 
-            }
-            if (cstat != null && tstat != null && debug)
-            {
-                cstat.text = $"Combo: [{string.Join(", ", inputBuffer)}] {inputBuffer.Count}";
-                tstat.text = $"Target: [{string.Join(", ", fullCombo)}] {fullCombo.Count}";
-            }
-            else
-            {
-                diffText.text = "";
-                cstat.text = "";
-                tstat.text = "";
-            }
+            // if (Input.GetKeyDown(KeyCode.Period))
+            // {
+            //    debug = !debug; 
+            // }
+            // if (cstat != null && tstat != null && debug)
+            // {
+            //     cstat.text = $"Combo: [{string.Join(", ", inputBuffer)}] {inputBuffer.Count}";
+            //     tstat.text = $"Target: [{string.Join(", ", fullCombo)}] {fullCombo.Count}";
+            // }
+            // else
+            // {
+            //     diffText.text = "";
+            //     cstat.text = "";
+            //     tstat.text = "";
+            // }
         }
 
         char? GetDirectionalKeyPressed()
