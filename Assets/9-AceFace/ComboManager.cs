@@ -63,7 +63,7 @@ namespace AceFace
                     AudioSource felled = Managers.AudioManager.CreateAudioSource();
                     felled.PlayOneShot(Felled);
 
-                    motionManager.ShitDat();
+                    motionManager.HaltDat();
                     motionManager.Highlight('\0');
                     Managers.MinigamesManager.DeclareCurrentMinigameLost();
                     Managers.MinigamesManager.EndCurrentMinigame(1f);

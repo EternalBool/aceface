@@ -57,7 +57,7 @@ namespace AceFace
 
             slide = StartCoroutine(SlideUp());
         }
-        public void ShitDat()
+        public void HaltDat()
         {
             StartCoroutine(FlyOff(remy.gameObject));
         }
