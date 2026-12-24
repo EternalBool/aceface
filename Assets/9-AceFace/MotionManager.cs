@@ -72,6 +72,11 @@ namespace AceFace
                 GameObject prefab = prefabs.Find(p => p.name == item.nom);
 
                 Vector3 pos = spawn.position + Vector3.right * space * lineUp.Count;
+                if (prefab == null)
+                {
+                    Debug.LogWarning($"No prefab for '{item.nom}'"); // remove before submitting
+                    continue;
+                }
                 GameObject entity = Instantiate(prefab, pos, Quaternion.identity, transform);
                 entity.SetActive(true);
                 lineUp.Add(entity);

@@ -19,6 +19,7 @@ namespace AceFace
         public AudioClip AHHH;
         public AudioClip Hit;
         public AudioClip Felled;
+        public AudioClip Servin;
         private AudioSource sfx;
         private bool canInput = false;
         private bool debug = false;
@@ -30,7 +31,12 @@ namespace AceFace
         {
             canInput = true;
             float difficulty = Managers.MinigamesManager.GetCurrentMinigameDifficulty();
-            diffText.text = $"Current Difficulty: {difficulty.ToString()}";
+            AudioSource loop = Managers.AudioManager.CreateAudioSource();
+            loop.loop = true;
+            loop.clip = Servin;
+            loop.volume = 0.2f;
+            loop.Play();
+            // diffText.text = $"Current Difficulty: {difficulty.ToString()}";
             comboCount = Mathf.CeilToInt(comboLength.Evaluate(difficulty));
             sfx = Managers.AudioManager.CreateAudioSource();
             CreateCombo();
@@ -118,7 +124,7 @@ namespace AceFace
            if (Match(fullCombo) && canInput)
             {
                 AudioSource heavenly = Managers.AudioManager.CreateAudioSource();
-                heavenly.PlayOneShot(AHHH, 0.2f);
+                heavenly.PlayOneShot(AHHH, 0.8f);
 
                 motionManager.EatDat();
                 Managers.MinigamesManager.DeclareCurrentMinigameWon();
